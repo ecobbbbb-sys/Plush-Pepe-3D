@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f8"><title>Telegram UI Demo</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+ <div class="status"><span id="clock">9:41</span><span class="statusIcons">●●● <i>Wi-Fi</i> ▰</span></div>
+ <header class="header" id="mainHeader"><button id="editChats" class="headerAction">Изм.</button><div class="headtitle" id="headTitle">Чаты</div><button id="addBtn" class="composeBtn" aria-label="Создать">✎</button></header>
+ <section id="chats" class="page show">
+  <div class="search"><span class="searchIcon">⌕</span><input id="search" placeholder="Поиск" autocomplete="off"><button id="clearSearch" aria-label="Очистить">×</button></div>
+  <div class="filter" id="chatFilters"><button class="selected" data-filter="all">Все чаты</button><button data-filter="unread">Непрочитанные</button><button data-filter="personal">Личные</button><button data-filter="groups">Группы</button><button data-filter="channels">Каналы</button></div>
+  <div id="chatList" class="chatList"></div>
+  <div class="demoFoot">Демонстрационные переписки · не подключено к Telegram</div>
+ </section>
+ <section id="profile" class="page">
+  <div class="profileTop"><div class="avatar large" id="avatarBig">R</div><h2 id="profileName">Ryodan</h2><p id="profileTag">@ryodan_demo</p><div class="tag">ДЕМО-ПРОФИЛЬ</div></div>
+  <div class="group"><div class="row"><span>Имя</span><b id="pName">Ryodan</b></div><div class="row"><span>Юзернейм</span><b id="pTag">@ryodan_demo</b></div><div class="row"><span>О себе</span><b id="pBio">Мой тестовый профиль</b></div></div>
+  <div class="group">
+   <button class="menurow" data-open="gift">🎁 <span>Подарки</span><b id="giftCount">0</b></button>
+   <button class="menurow" data-open="username">✳️ <span>Коллекционные юзернеймы</span><b id="usernameCount">0</b></button>
+   <button class="menurow" data-open="number">📱 <span>Анонимные номера</span><b id="numberCount">0</b></button>
+   <button class="menurow" data-open="channel">📣 <span>Каналы</span><b id="channelCount">0</b></button>
+  </div><div class="group"><button class="menurow" id="editProfile">✏️ <span>Изменить профиль</span></button></div>
+ </section>
+ <section id="collection" class="page"><div class="collectionHead"><div><h2 id="collectionTitle">Подарки</h2><p id="collectionSubtitle">Коллекция демонстрационных моделей</p></div><button class="blueBtn" id="createItem">＋ Добавить</button></div>
+  <div id="plushPepeBuilder" class="ppBuilder">
+  <div class="ppTop"><div><div class="ppKicker">COLLECTIBLE GIFT</div><h3>Plush Pepe</h3><p>Конструктор характеристик подарка</p></div><a href="https://t.me/nft/PlushPepe-2673" target="_blank" rel="noopener">Оригинал ↗</a></div>
+  <div class="ppPreview" id="ppPreview"><canvas id="pp3dCanvas" aria-label="Интерактивная 3D-модель Plush Pepe"></canvas><div class="pp3dHint">Проведи пальцем, чтобы повернуть</div></div>
+  <div class="ppName" id="ppName">Plush Pepe · Tropical</div><div class="ppMeta" id="ppMeta"></div>
+  <div class="ppFields"><label>Модель<select id="ppModel"></select></label><label>Фон<select id="ppBackdrop"></select></label><label>Узор / Symbol<select id="ppSymbol"></select></label></div>
+  <div class="ppActions"><button id="ppRandom" type="button">🎲 Случайное сочетание</button><button id="ppSave" type="button">Сохранить</button></div><div id="ppSaved" class="ppSaved"></div>
+  <div class="ppCatalogHead"><b>Каталог характеристик</b><small>50 моделей · 60 фонов · 280 узоров</small></div>
+  <div class="ppTabs"><button type="button" data-pp-tab="models" class="on">Модели 50</button><button type="button" data-pp-tab="backdrops">Фоны 60</button><button type="button" data-pp-tab="symbols">Узоры 280</button></div>
+  <input id="ppSearch" class="ppSearch" placeholder="Найти характеристику…"><div id="ppCount" class="ppCount"></div><div id="ppList" class="ppList"></div>
+  <p class="ppDisclaimer">Список названий и редкости — по открытому каталогу. Предпросмотр здесь демонстрационный: это не официальная 3D-модель и не анимация Telegram NFT.</p>
+ </div>
+ <div id="giftCatalogWrap"><div class="catalogTitle">КАТАЛОГ МОДЕЛЕЙ <span>анимированные демо</span></div><div id="catalogGrid" class="catalogGrid"></div></div>
+  <div class="catalogTitle yourTitle">МОЯ КОЛЛЕКЦИЯ <span id="ownedCount">0</span></div><div id="itemsGrid" class="grid"></div>
+  <p class="hint">Демонстрационные изображения и анимации. Это не полный официальный каталог Telegram и не настоящие NFT.</p>
+ </section>
+ <section id="chat" class="page chatPage"><div class="chatHead"><button id="chatBack" class="chatBack">‹</button><div class="avatar" id="chatAvatar">A</div><div class="chatTitle"><b id="chatName">Alex</b><small id="chatStatus">был(а) недавно</small></div><button class="chatMore">•••</button></div><div class="chatDemoNotice">ДЕМО-ЧАТ · сообщения вымышленные</div><div id="messages" class="messages"></div><form id="messageForm" class="composer"><button type="button" class="attach">＋</button><input id="messageInput" placeholder="Сообщение" autocomplete="off"><button class="send">➤</button></form></section>
+ <nav class="tabs"><button class="tab" data-page="profile"><span>♙</span>Контакты</button><button class="tab active" data-page="chats"><span>☷</span>Чаты<i id="tabUnread">3</i></button><button class="tab" data-page="profile"><span>⚙</span>Настройки</button></nav>
+</div>
+<dialog id="itemDialog"><form method="dialog" id="itemForm"><div class="dialogHead"><b id="dialogTitle">Создать подарок</b><button class="x">×</button></div><label>Модель из каталога<select name="modelId" id="modelSelect"></select></label><label>Название<input name="name" required maxlength="45" placeholder="Название"></label><label>Номер / ID<input name="number" placeholder="Например, 001"></label><label>Вариант фона<select name="background"><option value="blue">Синий</option><option value="purple">Фиолетовый</option><option value="pink">Розовый</option><option value="gold">Золотой</option><option value="green">Зелёный</option><option value="dark">Тёмный</option></select></label><label>Узор<select name="pattern"><option>Звёзды</option><option>Волны</option><option>Геометрия</option><option>Искры</option><option>Без узора</option></select></label><div class="preview" id="preview"><span class="giftEmoji">🎁</span></div><button class="saveBtn" value="default">Сохранить в коллекцию</button></form></dialog>
+<dialog id="detailDialog"><div class="detailBox"><div class="dialogHead"><b id="detailName">Подарок</b><button class="x" id="closeDetail">×</button></div><div id="detailArt" class="detailArt"></div><div id="detailMeta" class="detailMeta"></div><button class="saveBtn" id="addFromCatalog">Добавить в мою коллекцию</button></div></dialog>
+<dialog id="profileDialog"><form method="dialog" id="profileForm"><div class="dialogHead"><b>Изменить профиль</b><button class="x">×</button></div><label>Имя<input name="name" required maxlength="32"></label><label>Юзернейм<input name="tag" maxlength="32"></label><label>О себе<input name="bio" maxlength="90"></label><button class="saveBtn" value="default">Сохранить</button></form></dialog>
+<script src="app.js"></script><script src="plush-pepe.js"></script><script type="module" src="plush-pepe-3d.js"></script>
+</body></html>
